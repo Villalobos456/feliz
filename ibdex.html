@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Tus Favoritos · Belencita</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--rose:#e8436a;--blush:#f9c5d1;--cream:#fff8f0;--gold:#d4a853;--deep:#2d1a2e;--soft:#f5e6ea;--petite:#c97fa0;--lilac:#9b59b6;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Cormorant Garamond',serif;background:var(--cream);color:var(--deep);overflow-x:hidden;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,248,240,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--blush);padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--rose);text-decoration:none;}
+  .nav-links{display:flex;gap:0.3rem;flex-wrap:wrap;justify-content:flex-end;}
+  .nav-links a{font-size:0.78rem;color:var(--deep);text-decoration:none;padding:0.2rem 0.5rem;border-radius:20px;transition:all 0.3s;}
+  .nav-links a:hover{background:var(--blush);color:var(--rose);}
+
+  .hero-fav{
+    padding-top:80px;
+    background:linear-gradient(135deg,#fff0f5,#fce4ec,#fff8f0);
+    text-align:center;
+    padding:80px 2rem 3rem;
+  }
+  .hero-fav h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,4rem);margin-bottom:0.5rem;}
+  .hero-fav h1 span{color:var(--rose);font-style:italic;}
+  .hero-fav p{font-size:1.1rem;font-style:italic;color:var(--petite);max-width:450px;margin:0 auto;}
+
+  /* CATEGORIES */
+  .fav-section{max-width:1100px;margin:0 auto;padding:4rem 1.5rem;}
+  .fav-category{margin-bottom:4rem;}
+  .cat-header{
+    display:flex;align-items:center;gap:1rem;
+    margin-bottom:1.5rem;
+    padding-bottom:0.8rem;
+    border-bottom:2px solid var(--blush);
+  }
+  .cat-emoji{font-size:2.5rem;}
+  .cat-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--deep);}
+  .cat-sub{font-size:0.95rem;font-style:italic;color:var(--petite);}
+
+  .fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+  .fav-card{
+    background:white;
+    border:2px solid var(--blush);
+    border-radius:20px;
+    padding:1.5rem;
+    text-align:center;
+    transition:all 0.35s cubic-bezier(.34,1.56,.64,1);
+    position:relative;
+    overflow:hidden;
+  }
+  .fav-card::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--blush),var(--soft));
+    opacity:0;transition:opacity 0.3s;
+    border-radius:18px;
+  }
+  .fav-card:hover{transform:translateY(-8px) rotate(1deg);box-shadow:0 15px 35px rgba(232,67,106,0.2);border-color:var(--rose);}
+  .fav-card:hover::after{opacity:1;}
+  .fav-card>*{position:relative;z-index:1;}
+  .fav-icon{font-size:3rem;display:block;margin-bottom:0.8rem;}
+  .fav-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--deep);margin-bottom:0.4rem;}
+  .fav-desc{font-size:0.85rem;font-style:italic;color:var(--petite);}
+
+  /* SPECIAL SANRIO SECTION */
+  .sanrio-section{
+    background:linear-gradient(135deg,#fce4ec,#f3e5f5,#e8f5e9);
+    padding:4rem 2rem;
+    text-align:center;
+  }
+  .sanrio-section h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:0.5rem;}
+  .sanrio-section p{font-style:italic;color:var(--petite);margin-bottom:2.5rem;}
+  .sanrio-big{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;
+    max-width:800px;margin:0 auto;
+  }
+  .sanrio-item{
+    background:white;border-radius:24px;
+    padding:2.5rem 2rem;
+    width:200px;
+    box-shadow:0 8px 25px rgba(232,67,106,0.15);
+    transition:all 0.3s;
+    border:2px solid transparent;
+  }
+  .sanrio-item:hover{transform:scale(1.05) translateY(-5px);border-color:var(--rose);box-shadow:0 15px 35px rgba(232,67,106,0.25);}
+  .sanrio-item .big-icon{font-size:5rem;display:block;margin-bottom:1rem;}
+  .sanrio-item .s-name{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--rose);margin-bottom:0.5rem;}
+  .sanrio-item .s-why{font-size:0.85rem;font-style:italic;color:var(--petite);}
+
+  footer{background:var(--deep);color:var(--blush);text-align:center;padding:3rem 2rem;}
+  footer .f-heart{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--rose);margin-bottom:0.5rem;}
+  footer p{font-style:italic;opacity:0.7;font-size:0.9rem;margin-top:0.4rem;}
+</style>
+</head>
+<body>
+
+
+<div class="hero-fav">
+  <h1>Todo lo que te hace <span>feliz</span></h1>
+  <p>Un mundo entero dedicado a tus cosas favoritas, Belencita </p>
+</div>
+
+<div class="sanrio-section">
+  <h2>Tus Personajes del Corazón</h2>
+  <p>Los que te representan perfectamente</p>
+  <p>Ojito que no son todos, faltan</p>
+  <div class="sanrio-big">
+    <div class="sanrio-item">
+      <span class="big-icon"></span>
+      <div class="s-name">Pompompurin</div>
+      <div class="s-why">Dulce, adorable y favorita de todos. Como tú.</div>
+    </div>
+    <div class="sanrio-item">
+      <span class="big-icon"></span>
+      <div class="s-name">Usagi</div>
+      <div class="s-why">Tierna, kawaii y siempre lista para aventuras.</div>
+    </div>
+    <div class="sanrio-item">
+      <span class="big-icon"></span>
+      <div class="s-name">Nana</div>
+      <div class="s-why">Poderosa, auténtica, rockera y completamente especial.</div>
+    </div>
+  </div>
+</div>
+
+<div class="fav-section">
+  <div class="fav-category">
+    <div class="cat-header">
+      <span class="cat-emoji"></span>
+      <div>
+        <div class="cat-title">Comidas & Bebidas Favoritas</div>
+        <div class="cat-sub">Las cosas que te hacen decir "quiero eso"</div>
+      </div>
+    </div>
+    <div class="fav-grid">
+      <div class="fav-card"><span class="fav-icon">🧋</span><div class="fav-name">Bubble Tea</div><div class="fav-desc">La bebida más cute del universo</div></div>
+      <div class="fav-card"><span class="fav-icon">🍰</span><div class="fav-name">Pastel</div><div class="fav-desc">Dulce como tú misma</div></div>
+      <div class="fav-card"><span class="fav-icon">🍓</span><div class="fav-name">Fresas</div><div class="fav-desc">Rojo y dulce, perfecto</div></div>
+      <div class="fav-card"><span class="fav-icon">🍜</span><div class="fav-name">Ramen</div><div class="fav-desc">El plato favorito de las chicas cool</div></div>
+      <div class="fav-card"><span class="fav-icon">🍦</span><div class="fav-name">Helado</div><div class="fav-desc">Para los días que necesitamos dulzura extra</div></div>
+      <div class="fav-card"><span class="fav-icon">☕</span><div class="fav-name">Café</div><div class="fav-desc">El ritual matutino más sagrado</div></div>
+    </div>
+  </div>
+
+  <div class="fav-category">
+    <div class="cat-header">
+      <span class="cat-emoji"></span>
+      <div>
+        <div class="cat-title">Anime & Cultura Pop</div>
+        <div class="cat-sub">Tu mundo visual favorito</div>
+      </div>
+    </div>
+    <div class="fav-grid">
+      <div class="fav-card"><span class="fav-icon">🖤</span><div class="fav-name">Nana</div><div class="fav-desc">Dos Nanas y una historia de amor y música</div></div>
+      <div class="fav-card"><span class="fav-icon">🐾</span><div class="fav-name">Chiikawa</div><div class="fav-desc">El anime más tierno que existe</div></div>
+      <div class="fav-card"><span class="fav-icon">🌸</span><div class="fav-name">Sanrio</div><div class="fav-desc">El universo más kawaii del planeta</div></div>
+      </div>
+  </div>
+
+  <div class="fav-category">
+    <div class="cat-header">
+      <span class="cat-emoji"></span>
+      <div>
+        <div class="cat-title">Cosas que Amas</div>
+        <div class="cat-sub">Lo que ilumina tu mundo</div>
+      </div>
+    </div>
+    <div class="fav-grid">
+      <div class="fav-card"><span class="fav-icon">🌸</span><div class="fav-name">Flores</div><div class="fav-desc">Especialmente rosas y flores kawaii</div></div>
+      <div class="fav-card"><span class="fav-icon">💄</span><div class="fav-name">Maquillaje</div><div class="fav-desc">Peluches, stickers, pins... todo</div></div>
+      <div class="fav-card"><span class="fav-icon">🌙</span><div class="fav-name">Las Nocches, pa dormir</div><div class="fav-desc">Cuando el mundo se calma y todo es mágico</div></div>
+      <div class="fav-card"><span class="fav-icon">🎮</span><div class="fav-name">los Videojuegos</div><div class="fav-desc">La belleza en todas sus formas</div></div>
+      <div class="fav-card"><span class="fav-icon">🐱</span><div class="fav-name">Los Animalitos</div><div class="fav-desc">Los animalitos más cute del mundo</div></div>
+      <div class="fav-card"><span class="fav-icon">💖</span><div class="fav-name">Nuestro Amor</div><div class="fav-desc">Lo más especial de todos los favoritos</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="f-heart">💖 Todo lo que te gusta me gusta porque te gusta, Belencita 💖</div>
+  <p>Y mi cosa favorita de todas siempre serás tú.</p>
+  <p style="margin-top:1.5rem;font-size:0.8rem">Hecho con amor infinito · Nicole Belén · 2 años ✨</p>
+</footer>
+</body>
+</html>
